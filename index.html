@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사과 클리커</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            text-align: center;
+        }
+        #game-container {
+            padding: 30px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        h1 {
+            margin-top: 0;
+            color: #d9534f;
+        }
+        #score-display {
+            font-size: 2em;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        #apple-button {
+            font-size: 7em;
+            cursor: pointer;
+            user-select: none; /* 빠른 클릭 시 텍스트 선택 방지 */
+            transition: transform 0.1s ease-out;
+        }
+        #apple-button:active {
+            transform: scale(0.9); /* 클릭 시 작아지는 효과 */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-container">
+        <h1>사과 클리커</h1>
+        <p>사과를 클릭해서 점수를 모으세요!</p>
+        <div id="score-display">
+            <span id="score">0</span>
+        </div>
+        <div id="apple-button">🍎</div>
+    </div>
+
+    <script>
+        // DOM 요소 가져오기
+        const appleButton = document.getElementById('apple-button');
+        const scoreDisplay = document.getElementById('score');
+
+        // 디버깅: 요소가 제대로 찾아졌는지 확인
+        console.log('Apple Button Element:', appleButton);
+        console.log('Score Display Element:', scoreDisplay);
+
+        // 점수 변수 초기화
+        let score = 0;
+
+        // 사과 버튼에 클릭 이벤트 리스너 추가
+        appleButton.addEventListener('click', () => {
+            // 디버깅: 클릭 이벤트가 발생했는지 확인
+            console.log('Apple clicked! Current score before increment:', score);
+
+            // 점수 1 증가
+            score++;
+            
+            // 화면의 점수 업데이트
+            scoreDisplay.textContent = score;
+            // 디버깅: 업데이트된 점수 확인
+            console.log('Score updated to:', score);
+        });
+    </script>
+
+</body>
+</html>
